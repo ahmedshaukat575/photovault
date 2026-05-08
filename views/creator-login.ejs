@@ -1,0 +1,20 @@
+<%- include('partials-header', { title, isCreator }) %>
+<section class="auth-panel">
+  <div class="auth-copy">
+    <p class="eyebrow">Studio access</p>
+    <h1>Enter the creator studio.</h1>
+    <p>The studio area is reserved for approved creators who upload new photo records and add searchable metadata. In a production release, this access gate can be replaced with a full identity provider.</p>
+  </div>
+  <form class="form-card" method="post" action="/creator/login">
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <label>Display name
+      <input type="text" name="creatorName" placeholder="e.g., Fatima" required>
+    </label>
+    <label>Studio access code
+      <input type="password" name="creatorCode" placeholder="Enter access code" required>
+    </label>
+    <button class="primary-button" type="submit">Open Studio</button>
+    <p class="hint">The access code is read from the hosting environment, not hardcoded into the page.</p>
+  </form>
+</section>
+<%- include('partials-footer') %>

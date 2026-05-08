@@ -1,0 +1,60 @@
+<%- include('partials-header', { title, isCreator }) %>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Cloud photo archive</p>
+    <h1>Discover, search, discuss, and rate shared photo stories.</h1>
+    <p class="hero-copy">PhotoVault Cloud is a deployed image-sharing web app with a browser interface, REST-backed content, cloud database records, and object storage for uploaded files.</p>
+    <form class="search-row" method="get" action="/">
+      <input type="search" name="q" placeholder="Search by title, caption, location, people, or creator..." value="<%= q %>">
+      <button>Search Gallery</button>
+    </form>
+  </div>
+  <aside class="hero-card">
+    <strong>What this platform supports</strong>
+    <ul>
+      <li>Studio upload workflow</li>
+      <li>Private cloud image storage</li>
+      <li>Metadata search and retrieval</li>
+      <li>Comments and rating interactions</li>
+      <li>Live monitoring through Azure</li>
+    </ul>
+  </aside>
+</section>
+
+<% if (message) { %><div class="notice"><%= message %></div><% } %>
+
+<section class="section-heading">
+  <div>
+    <p class="eyebrow">Explore gallery</p>
+    <h2><%= images.length %> photo<%= images.length === 1 ? '' : 's' %> in the vault</h2>
+  </div>
+  <a class="secondary-button" href="/creator">Open Studio Upload</a>
+</section>
+
+<% if (images.length === 0) { %>
+  <div class="empty-state">
+    <h3>The vault is empty.</h3>
+    <p>Open the studio area to upload the first photo with title, caption, location, and people metadata.</p>
+    <a class="primary-button" href="/creator">Open Studio</a>
+  </div>
+<% } else { %>
+  <div class="gallery-grid">
+    <% images.forEach((image) => { %>
+      <article class="media-card">
+        <a class="media-link" href="/image/<%= image.id %>">
+          <img src="<%= image.imageUrl %>" alt="<%= image.title %>">
+        </a>
+        <div class="media-card-body">
+          <h3><a href="/image/<%= image.id %>"><%= image.title %></a></h3>
+          <p><%= image.caption %></p>
+          <div class="meta-row">
+            <span><%= image.location || 'Location not added' %></span>
+            <span><%= new Date(image.createdAt).toLocaleDateString() %></span>
+          </div>
+          <% if (image.people) { %><p class="people">People: <%= image.people %></p><% } %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('partials-footer') %>

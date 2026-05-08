@@ -1,0 +1,33 @@
+<%- include('partials-header', { title, isCreator }) %>
+<section class="hero compact">
+  <div>
+    <p class="eyebrow">Cloud map</p>
+    <h1>Simple N-tier Azure architecture.</h1>
+    <p class="hero-copy">This page summarises how the live app is deployed, how requests move through the web layer, and how media files and records are persisted in Azure.</p>
+  </div>
+  <aside class="hero-card">
+    <strong>Current connection mode</strong>
+    <p><%= mode.database %></p><p><%= mode.storage %></p>
+    <strong>Monitoring</strong>
+    <p><%= appInsights ? 'Application Insights enabled' : 'Application Insights not enabled / no connection string detected' %></p>
+  </aside>
+</section>
+
+<section class="architecture-flow">
+  <div class="flow-card"><span>1</span><strong>GitHub Repository</strong><small>Versioned source code and repeatable deployment trigger</small></div>
+  <div class="flow-card"><span>2</span><strong>Azure App Service</strong><small>Hosted Node.js web app, browser pages, and REST API</small></div>
+  <div class="flow-card"><span>3</span><strong>Application Routes</strong><small>Studio upload, gallery search, comments, ratings</small></div>
+  <div class="flow-card"><span>4</span><strong>Cosmos DB</strong><small>Image metadata, comments, and ratings records</small></div>
+  <div class="flow-card"><span>5</span><strong>Blob Storage</strong><small>Uploaded image files with generated display URLs</small></div>
+  <div class="flow-card"><span>6</span><strong>Application Insights</strong><small>Request traffic, failures, response time, monitoring</small></div>
+</section>
+
+<section class="panel">
+  <h2>Backend API checks</h2>
+  <ul class="check-list">
+    <li><a href="/health">/health</a> — confirms deployment mode and cloud service connection status</li>
+    <li><a href="/api/images">/api/images</a> — returns gallery metadata from the backend</li>
+    <li><code>/api/images/:id</code> — returns one photo record with comments and rating statistics</li>
+  </ul>
+</section>
+<%- include('partials-footer') %>
